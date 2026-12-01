@@ -12,12 +12,19 @@ How they connect: One club can have many users and events. Users can register fo
 
 The full data model lives in: docs/data-model.md. Treat it as the source of truth. If the code and that file disagree, stop and ask me.
 
-### Decisions I have made (the student fills this in, and keeps it up to date)
+### Decisions I have made 
 
 | Decision | What I chose | Why |
 |---|---|---|
-| Deleting a [PARENT] that still has [CHILDREN] | [RESTRICT / CASCADE / SET NULL] | [YOUR REASON IN PLAIN ENGLISH] |
-| [ANOTHER DECISION] | [WHAT YOU CHOSE] | [WHY] |
+| Delete rule | RESTRICT for all relationships | To protect membership records, competition results and historical information. |
+| Membership number | Unique, automatically generated, using MEM-000001 format | To identify members without collecting unnecessary personal data such as PPS Numbers. |
+| User roles | superadmin, admin and member | To separate responsibilities and access permissions. |
+| Competition results | Manual entry of official results by the Club Admin | To keep the application simple and suitable for a beginner project. |
+| Performance measurement | One main measurement per competition | To support different sports without unnecessary complexity. |
+| Ranking | Dense Ranking | Participants with equal results share the same position. |
+| Measurement settings | Locked after the first result is recorded | To protect the accuracy of historical results. |
+| Registrations and results | Composite foreign key and application validation | To ensure that results belong to participants with confirmed registrations. |
+| Smartwatch integration | Future enhancement | To keep the current CA2 project manageable. |
 
 ## Technology
 

@@ -1,4 +1,4 @@
-# AI-usage log: [YOUR APP NAME]
+# AI-usage log: Club Membership & Competition Manager
 
 This log is a graded part of CA2. It feeds the AI Fluency declaration (Delegation, Description, Discernment, Diligence). Add an entry every time AI does something meaningful for your project, including the times it got things wrong. Paste prompts **exactly** as you typed them.
 
@@ -6,56 +6,57 @@ This log is a graded part of CA2. It feeds the AI Fluency declaration (Delegatio
 
 | Tool | Version or plan | What I used it for |
 |---|---|---|
-| [e.g. Cursor / Claude Code / GitHub Copilot / Gemini / ChatGPT] | [free / paid / version] | [schema, data layer, tests ...] |
+| ChatGPT | ChatGPT | Data model interview, documentation, reviewing database rules and technical decisions. |
 
 ## Log entries
 
-Copy the block below for each entry.
-
 ---
 
-### Entry [N]: [short title]
+### Entry 1: Data Model Interview
 
-- **Date:** [YYYY-MM-DD]
-- **Tool:** [tool and model, if shown]
-- **Task (why I used AI here):** [what you delegated, and why you chose AI for it]
+- **Date:** 2026-11-29 to 2026-12-01
+
+- **Tool:** ChatGPT
+
+- **Task:** I used the prompt provided by the lecturer in the CA2 Data Layer Kit (01-interview-me.md) to help me design and review the data model for my Club Membership & Competition Manager application.
+
 - **Prompt (verbatim):**
 
-  ```text
-  [paste the exact prompt]
-  ```
+```text
+You are helping me design the data model for my app. I am not a professional developer.
+Read AGENTS.md first.
 
-- **What it produced:** [files changed or created, in one or two lines]
-- **Decision:** Accepted / Modified / Rejected
-- **Why:** [what made you accept, change or throw it away]
-- **What I checked:** [how you verified it: read it field by field, ran tools/check_db.py, ran the tests, restarted the app ...]
-- **Decisions the AI made that I did not specify:** [paste the answer to prompt 05, or "none"]
-- **Commit:** [the commit message or hash where this landed]
+My app: [ONE OR TWO SENTENCES: WHAT IT DOES AND WHO USES IT]
+My paper sketch has these things in it: [LIST THE BOXES ON YOUR SKETCH, e.g. member, equipment, loan]
+
+Interview me about my data. Rules:
+- Ask ONE question at a time and wait for my answer.
+- Use plain English, no jargon. If you must use a database word, explain it in brackets.
+- Ask about: what each thing is, which details are required, what must never be duplicated,
+  which values are only allowed from a fixed list or within limits, how the things connect,
+  and what should happen to connected records when something is deleted.
+- Do NOT write any code, SQL or schema.
+- Do NOT decide anything for me. If I am unsure, give me the options and what each means.
+- Stop after about 10 questions.
+
+When the interview is finished, draft docs/data-model.md using the template already in that
+file. Fill in the tables, the relationships, the delete rule section (with MY reason in my
+words) and a Mermaid erDiagram. Mark anything you guessed with "(GUESS: please check)".
+Then list any decision you made that I did not specify.
+```
+
+I copied the original prompt provided by the lecturer. The application description and the entities from my paper sketch were added during the conversation with ChatGPT.
+
+- **What it produced:** A data model with five entities: Clubs, Users, Events, Registrations and Results. The AI helped me define fields, relationships, required information, constraints and delete rules. It also produced a Mermaid ER diagram.
+
+- **Decision:** Modified.
+
+- **Why:** I reviewed the AI suggestions and made my own decisions. I chose RESTRICT to protect membership records, competition results and historical information. I decided to use a unique membership number instead of collecting PPS Numbers, following the GDPR principle of data minimisation. I also decided to keep competition results simple, using manual entry of official results by the Club Admin instead of smartwatch integration.
+
+- **What I checked:** I compared the proposed entities with my paper sketch, reviewed the fields and relationships, and checked the technical assumptions. I approved the final decisions and recorded them in docs/data-model.md and AGENTS.md. The new database schema has not been generated or tested yet.
+
+- **Decisions the AI made that I did not specify:** The AI suggested additional fields, data types, default statuses, a membership number format, ranking rules and a composite foreign key. I reviewed these suggestions before approving them. The interview also exceeded the suggested ten questions. Some suggestions made the project more complex than necessary for a beginner. I decided to keep the project simple and avoid further expansion.
+
+- **Commit:** Pending.
 
 ---
-
-## Worked example (from the club equipment loans demo in Session 5)
-
-### Entry 2: Generate the initial schema
-
-- **Date:** 2026-11-11
-- **Tool:** Claude Code
-- **Task (why I used AI here):** turning my finished `docs/data-model.md` into SQL. I had already decided the tables and the delete rule myself; typing CREATE TABLE statements is the kind of mechanical job AI is good at.
-- **Prompt (verbatim):**
-
-  ```text
-  Read docs/data-model.md and AGENTS.md. Create ONE file, schema/001_initial.sql, that builds
-  exactly the tables, fields and rules in docs/data-model.md, using SQLite syntax. Do not
-  change any other file. Do not add tables or fields I did not list. After the file, explain
-  each constraint in one line of plain English, then list any decision you made that I did
-  not specify.
-  ```
-
-- **What it produced:** `schema/001_initial.sql` with three tables (member, equipment, loan).
-- **Decision:** Modified
-- **Why:** it wrote `ON DELETE CASCADE` on both foreign keys even though my data model says RESTRICT. Cascade would wipe a member's loan history if they left the club, and the committee needs that history for insurance. I changed both to `ON DELETE RESTRICT`. It also added `AUTOINCREMENT`, which SQLite does not need here; I left that in and noted it.
-- **What I checked:** read the SQL field by field against my data model (checklist in the lab guide), ran `python tools/migrate.py app.db`, then tried three bad inserts with `tools/sql.py`. The orphan loan got in until I used `--fk`, which led to the PRAGMA rule in AGENTS.md.
-- **Decisions the AI made that I did not specify:** CASCADE on both foreign keys (changed), AUTOINCREMENT on ids (kept), `DEFAULT (date('now'))` on borrowed_on (kept).
-- **Commit:** `Add initial schema from data model (delete rule: RESTRICT)`
-
-> The tool responses in this worked example are illustrative of what agents commonly do. Your log must describe what YOUR tool actually did.
