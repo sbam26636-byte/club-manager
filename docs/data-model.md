@@ -340,6 +340,7 @@ The relationship between registrations and results represents the requirement fo
 - Dates use YYYY-MM-DD. Timestamps use YYYY-MM-DD HH:MM:SS in UTC. The interface displays dates as DD/MM/YYYY and converts timestamps to local time.
 - Default statuses: clubs active, users pending, events draft, registrations confirmed and results pending. Registration confirmation remains subject to all registration rules.
 - The role values, membership number format, optional result notes, single performance measurement, dense ranking, locked measurement settings and composite foreign key follow the approved rules above.
+- Required text fields must not contain empty values or only spaces. During the SQL review, I identified that NOT NULL alone does not prevent empty text. I decided to add CHECK constraints using trim() to improve database integrity. This applies to club names, sports, locations and emails, user names, emails and password hashes, and event names and locations. Email format validation will be handled by the application.
 
 ## Implementation checks still pending
 
@@ -352,8 +353,34 @@ The relationship between registrations and results represents the requirement fo
 
 ## What I changed after testing
 
-Testing has not started yet.
+## What I changed after testing
 
 | Date | What I changed | Why (what testing showed me) |
+|---|---|---|
+| 2026-12-01 | Added CHECK constraints using trim() to nine required text fields before migration. | The SQL review showed that NOT NULL alone does not prevent empty text. Manual tests confirmed that empty club names and names containing only spaces were rejected. |
+| 2026-12-01 | Removed an intentionally created orphan record. | Testing showed that SQLite accepted an invalid foreign key when foreign key enforcement was disabled. |
+| 2026-12-01 | Confirmed the requirement to enable foreign keys on every database connection. | The same invalid record was rejected when foreign key enforcement was enabled. |
+
+### Manual test results
+
+| Test | Expected result | Actual result |
+|---|---|---|
+| Valid club registration | Accepted | Passed |
+| Duplicate club email | Rejected | Passed |
+| Invalid club status | Rejected | Passed |
+| Empty club name | Rejected | Passed |
+| Club name containing only spaces | Rejected | Passed |
+| Missing required email | Rejected | Passed |
+| Invalid foreign key without enforcement | Accepted | Passed |
+| Orphan record detection | Detected | Passed |
+| Orphan record removal | Removed | Passed |
+| Invalid foreign key with enforcement | Rejected | Passed |
+| Valid relationship between user and club | Accepted | Passed |
+| Delete club with an associated user | Rejected | Passed |
+| Final database integrity check | No issues found | Passed |
+
+All planned manual tests produced the expected results. The final database check reported no orphan records and no issues to fix.
+
+No additional schema changes were required after the initial migration. Further automated tests and application integration are still pending.
 |---|---|---|
 | | | |
