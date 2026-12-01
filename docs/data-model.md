@@ -41,6 +41,15 @@ Sports club administrators use the application to manage clubs, members, events,
 | password_hash | TEXT | Yes | NOT NULL, no plain-text passwords | Example password hash |
 | created_at | TEXT | Yes | NOT NULL, automatic | 2026-12-01 10:00:00 |
 | membership_number | TEXT | Conditional | UNIQUE, automatic when assigned | MEM-000001 |
+| phone | TEXT | Conditional | Required for members; optional for other roles | 0870000000 |
+| date_of_birth | TEXT | Conditional | Required for members; date in YYYY-MM-DD format | 1990-05-15 |
+| address | TEXT | No | Optional postal address | Dublin, Ireland |
+| emergency_contact | TEXT | Conditional | Required for members; optional for other roles | Jane Smith |
+| photo_file | TEXT | No | Name of the uploaded photo file | member001.jpg |
+| expiry_date | TEXT | Conditional | Membership expiry date in YYYY-MM-DD format | 2027-12-01 |
+| membership_type | TEXT | No | Optional membership category | Adult |
+| join_date | TEXT | Conditional | Required and automatic for members; optional for other roles; YYYY-MM-DD | 2026-12-01 |
+| notes | TEXT | No | Optional administrative notes | Membership renewed |
 
 #### User rules
 
@@ -53,6 +62,14 @@ Sports club administrators use the application to manage clubs, members, events,
 - The interface displays the roles as Superadmin, Club Admin and Member.
 - The system must not store plain-text passwords.
 - The system will not collect PPS Numbers.
+- Existing member profile fields are retained to preserve the original application functionality.
+- Phone, date_of_birth, emergency_contact, expiry_date and join_date are required for members and optional for other user roles.
+- The join_date is generated automatically for members.
+- Address, photo_file, membership_type and notes are optional for all roles.
+- Membership type is optional, with no fixed list of categories.
+- Personal information must only be collected when necessary and accessed by authorised users.
+- The new data model does not include copies of personal identification documents.
+- Only fictional personal data will be used for CA2 development and testing.
 
 I decided to use a unique membership number instead of collecting personal identification numbers, such as the Irish PPS Number. This helps identify members while reducing the collection of unnecessary personal data and following the GDPR principle of data minimisation.
 
@@ -267,6 +284,15 @@ erDiagram
         text password_hash
         text created_at
         text membership_number UK
+        text phone
+        text date_of_birth
+        text address
+        text emergency_contact
+        text photo_file
+        text expiry_date
+        text membership_type
+        text join_date
+        text notes
     }
 
     EVENTS {
@@ -318,6 +344,8 @@ The relationship between registrations and results represents the requirement fo
 ## Implementation checks still pending
 
 - Review the existing application and database before implementing the new model.
+- Test the approved conditional member profile requirements and automatic join date.
+- Check compatibility of existing member profiles, membership renewals and document upload functionality with the revised model.
 - Confirm the implementation of automatic membership numbers, timestamps and ranking updates.
 - Test database constraints and application business rules separately.
 - The composite foreign key alone does not enforce confirmed status; test the application checks for recording results and cancelling registrations.

@@ -57,6 +57,28 @@ I copied the original prompt provided by the lecturer. The application descripti
 
 - **Decisions the AI made that I did not specify:** The AI suggested additional fields, data types, default statuses, a membership number format, ranking rules and a composite foreign key. I reviewed these suggestions before approving them. The interview also exceeded the suggested ten questions. Some suggestions made the project more complex than necessary for a beginner. I decided to keep the project simple and avoid further expansion.
 
-- **Commit:** Pending.
+- **Commit:** 595673f
+
+### Follow-up review — 2026-12-01
+
+Before generating the SQL schema, I compared the new data model with the original Club Manager database schema.
+
+I identified that some existing member profile fields were missing from the new data model.
+
+I decided to retain nine original fields: phone, date_of_birth, address, emergency_contact, photo_file, expiry_date, membership_type, join_date and notes.
+
+I also decided that phone, date of birth, emergency contact, expiry date and automatic join date must be required for members. The remaining additional fields are optional.
+
+I decided not to include personal identification documents to reduce unnecessary personal data collection.
+
+**Decision:** Modified.
+
+**Why:** To preserve existing application functionality, support membership management and avoid unnecessary changes to the original application.
+
+**What I checked:** I compared the original SQL schema with the new data model, reviewed the additional fields and checked that the Mermaid diagram displayed correctly in VS Code.
+
+**Files updated:** docs/data-model.md and AGENTS.md.
+
+**Review commit:** Pending.
 
 ---

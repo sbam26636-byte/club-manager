@@ -25,6 +25,9 @@ The full data model lives in: docs/data-model.md. Treat it as the source of trut
 | Measurement settings | Locked after the first result is recorded | To protect the accuracy of historical results. |
 | Registrations and results | Composite foreign key and application validation | To ensure that results belong to participants with confirmed registrations. |
 | Smartwatch integration | Future enhancement | To keep the current CA2 project manageable. |
+| Member profile | Retain nine original profile fields | To preserve existing application functionality. |
+| Required member details | Phone, date of birth, emergency contact, expiry date and automatic join date | To support communication, safety and membership management. |
+| Personal identification documents | Do not collect or store copies | To reduce unnecessary personal data collection. |
 
 ## Technology
 
